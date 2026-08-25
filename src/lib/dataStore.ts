@@ -47,3 +47,12 @@ export async function saveCreator(creator: Creator) {
     console.error("Error saving creator to MongoDB:", error);
   }
 }
+
+export async function deleteCreator(id: string) {
+  try {
+    const { db } = await connectToDatabase();
+    await db.collection('creators').deleteOne({ id });
+  } catch (error) {
+    console.error("Error deleting creator from MongoDB:", error);
+  }
+}
