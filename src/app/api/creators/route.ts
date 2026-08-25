@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getCreators, saveCreator, deleteCreator, Creator } from '@/lib/dataStore';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   const creators = await getCreators();
   return NextResponse.json(creators);
